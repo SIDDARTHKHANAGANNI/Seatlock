@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+redis
+razorpay
+pydantic
+pytest
+httpx
+fakeredis[lua]
+setuptools<81
