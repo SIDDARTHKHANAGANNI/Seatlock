@@ -5,7 +5,25 @@ import uuid
 import redis
 
 HOLD_TTL = int(os.getenv("HOLD_TTL_SECONDS", "300"))
-r = redis.Redis.from_url(os.getenv("REDIS_URL", "redis://localhost:6379/0"), decode_responses=True)
+REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+r = redis.Redis.from_url(REDIS_URL, decode_responses=True)
+
+
+def channel(event_id: int) -> str:
+    return f"seats:{event_id}"
+
+
+def publish(event_id: int) -> None:
+    """Tell live clients the seat map changed. Best effort, never blocks a booking."""
+    try:
+        r.publish(channel(event_id), "changed")
+    except redis.RedisError:
+        pass
+
+
+def async_client():
+    import redis.asyncio as aioredis
+    return aioredis.Redis.from_url(REDIS_URL, decode_responses=True)
 
 _ACQUIRE = """
 for i=1,#KEYS do if redis.call('EXISTS',KEYS[i])==1 then return 0 end end

@@ -5,6 +5,7 @@ psycopg2-binary
 redis
 razorpay
 pydantic
+pyjwt
 pytest
 httpx
 fakeredis[lua]

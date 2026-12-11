@@ -12,6 +12,9 @@ services:
       DATABASE_URL: postgresql+psycopg2://seatlock:seatlock@db:5432/seatlock
       REDIS_URL: redis://redis:6379/0
       HOLD_TTL_SECONDS: "300"
-      DEV_MODE: "1"
+      JWT_SECRET: change-me-in-production
+      ORGANIZER_INVITE_CODE: SEATLOCK-ORG
+      PAYMENT_SANDBOX: "1"
+      SEED_DEMO: "1"
     depends_on: [db, redis]
     ports: ["8000:8000"]
