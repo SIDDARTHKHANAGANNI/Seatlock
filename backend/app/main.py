@@ -42,7 +42,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="SeatLock", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+app.add_middleware(CORSMiddleware, allow_origins=os.getenv("CORS_ORIGINS", "*").split(","), allow_methods=["*"], allow_headers=["*"],
                    expose_headers=["X-Request-ID", "Retry-After"])
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 access_log = logging.getLogger("seatlock.access")
