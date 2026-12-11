@@ -10,7 +10,7 @@ def seed_demo(db: Session) -> None:
     if db.scalars(select(User.id)).first():
         return
     org = User(name="Demo Organizer", email="org@seatlock.dev", phone="9000000001",
-               password_hash=security.hash_password("organizer123"), role="ORGANIZER")
+               password_hash=security.hash_password)
     usr = User(name="Demo User", email="demo@seatlock.dev", phone="9000000002",
                password_hash=security.hash_password("demo12345"), role="USER")
     db.add_all([org, usr])

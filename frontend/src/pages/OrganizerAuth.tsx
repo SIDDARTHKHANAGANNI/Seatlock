@@ -43,7 +43,7 @@ export default function OrganizerAuth() {
           : <>Already registered? <button className="link" onClick={() => { setMode("login"); setErr(""); }}>Sign in</button></>}
       </p>
       <p className="alt small">Looking to buy tickets? <a href="#/login">Attendee sign in</a></p>
-      {mode === "login" && <p className="muted small">Demo organizer: org@seatlock.dev / organizer123. Invite code for new accounts: SEATLOCK-ORG</p>}
+      {mode === "login" && <p className="muted small"></p>}
     </div>
   );
 }

@@ -252,12 +252,16 @@ def get_event(event_id: int, db: Session = Depends(get_db)):
 
 @app.post("/events")
 def create_event(body: EventIn, org: User = Depends(require_organizer), db: Session = Depends(get_db)):
+    ratelimit.check(f"create_event:{org.id}", 5, 3600)
+    if (db.scalar(select(func.count(Event.id)).where(Event.organizer_id == org.id)) or 0) >= 15:
+        raise HTTPException(409, "Event limit reached for this account.")
     starts = policy.aware(body.starts_at)
     if starts <= datetime.now(timezone.utc):
         raise HTTPException(422, "Event date must be in the future.")
     ev = create_event_with_seats(db, name=body.name.strip(), venue=body.venue.strip(), starts_at=starts,
                                  rows=body.rows, cols=body.cols, price_paise=body.price_paise,
                                  organizer_id=org.id)
+    
     return event_out(db, ev)
 
 

@@ -1,6 +1,8 @@
 # SeatLock
 
 Event ticketing with concurrency-safe seat holds, attendee accounts, organizer portal, sandbox payments and date-based cancellation refunds.
+# Live link : 
+https://frontend-jade-three-x9ah49jawy.vercel.app
 
 **Stack:** FastAPI, PostgreSQL, Redis, JWT auth, Razorpay (with sandbox gateway), React, TypeScript, Vite, Docker, GitHub Actions.
 
@@ -42,7 +44,7 @@ cd frontend && npm install && npm run dev
 ```
 App http://localhost:5173 · API docs http://localhost:8000/docs
 
-Demo accounts (seeded): attendee `demo@seatlock.dev` / `demo12345`, organizer `org@seatlock.dev` / `organizer123`. New organizer invite code: `SEATLOCK-ORG`.
+
 Sandbox cards: `4111 1111 1111 1111` succeeds, `4000 0000 0000 0002` declined. UPI `fail@upi` declined.
 
 Schema changed since v1: run `docker compose down -v` once to reset the database.
